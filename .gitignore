@@ -1,0 +1,11 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Vite / TypeScript caches and logs
+.vite/
+*.tsbuildinfo
+*.log
+
+# Local env files
+.env*

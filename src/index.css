@@ -1,0 +1,890 @@
+/* Global styles: fonts + Tailwind, theme tokens, then layout for App.tsx. */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --paper: #f4f1e9;
+  --ink: #1b1b19;
+  --muted: #74736d;
+  --line: #c9c5bb;
+  --accent: #1846a3;
+  --accent-soft: #e4e8ef;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Inter', Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: square;
+  stroke-width: 1.25;
+}
+
+/* Page shell + header */
+.site-shell {
+  width: min(100% - 48px, 1440px);
+  margin: 0 auto;
+}
+
+.topbar {
+  min-height: 80px;
+  border-bottom: 1px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wordmark > span:first-child {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  font-size: 13px;
+}
+
+.nav a {
+  transition: color 180ms ease;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+.nav a:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Top-level tab buttons in the nav */
+.nav-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 180ms ease;
+}
+
+.nav-btn:hover {
+  color: var(--accent);
+}
+
+.nav-btn-active {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Buttons reusing the text-link look (hero, entry cards) */
+button.text-link {
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.entry-card {
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* Heading at the top of a switched tab view */
+.page-heading {
+  margin-top: 12px;
+}
+
+.menu-button {
+  display: none;
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+}
+
+/* Hero */
+.hero {
+  padding: 28px 0 72px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.hero-kicker {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 56px 0 48px;
+  max-width: 1150px;
+  font-family: var(--serif);
+  font-size: clamp(64px, 8.5vw, 132px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.87;
+}
+
+.hero h1 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+/* Headline + photo under “Based in London” */
+.hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 40px;
+  align-items: start;
+}
+
+.hero-main h1 {
+  margin-bottom: 0;
+}
+
+.hero-photo {
+  margin: 56px 0 0;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--accent-soft);
+}
+
+.hero-photo figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Stacked hero links (experience + CV) */
+.hero-links {
+  justify-self: end;
+  display: grid;
+  gap: 14px;
+  justify-items: end;
+}
+
+.hero-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: end;
+  margin-top: 44px;
+}
+
+.hero-bottom p {
+  max-width: 600px;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.text-link {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 5px;
+  font-size: 12px;
+}
+
+/* Two-column body: content + sticky profile sidebar (About page only) */
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 72px;
+}
+
+/* Other tabs: content takes the full width without the sidebar */
+.content-grid-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.primary-column {
+  min-width: 0;
+}
+
+.section-heading {
+  min-height: 98px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ink);
+}
+
+.section-heading h2 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.section-heading > span,
+.section-heading > a {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Experience / research rows */
+.project-row {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 72px;
+  gap: 20px;
+  padding: 29px 0;
+}
+
+a.project-row-link:hover h3 {
+  color: var(--accent);
+}
+
+.project-number,
+.project-year {
+  padding-top: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.project-heading h3 {
+  font-family: var(--serif);
+  font-size: 35px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.project-heading span {
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.project-main > p {
+  max-width: 580px;
+  margin-top: 15px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.tags span {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 4px 8px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+}
+
+/* Sidebar profile card */
+.profile {
+  align-self: start;
+  position: sticky;
+  top: 24px;
+  margin-top: 32px;
+  padding: 22px;
+  border: 1px solid var(--ink);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 5px 5px 0 var(--accent-soft);
+}
+
+.portrait {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 150px;
+  letter-spacing: -0.15em;
+  line-height: 1;
+}
+
+.portrait::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.portrait span {
+  position: absolute;
+}
+
+.portrait span:first-child {
+  left: 10px;
+  top: 3px;
+}
+
+.portrait span:last-child {
+  right: 25px;
+  bottom: -7px;
+  font-style: italic;
+}
+
+.profile-title {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.profile h2 {
+  margin-top: 22px;
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.pronunciation {
+  margin-top: 7px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.bio {
+  margin-top: 20px;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.42;
+}
+
+/* Second About paragraph: track record + background, set smaller */
+.bio-secondary {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.profile dl {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.profile dl > div {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.profile dt {
+  color: var(--muted);
+}
+
+.profile a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Skills chips inside the sidebar */
+.profile .tags {
+  margin-top: 16px;
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  font-size: 10px;
+  text-decoration: none !important;
+}
+
+.availability span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2c8b54;
+  box-shadow: 0 0 0 3px rgba(44, 139, 84, 0.15);
+}
+
+/* College tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 24px 0 8px;
+}
+
+.tab {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 7px 14px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.tab:hover {
+  border-color: var(--ink);
+}
+
+.tab-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* College project / leadership cards */
+.college-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.college-card {
+  display: block;
+  border: 1px solid var(--line);
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+a.college-card:hover,
+button.college-card:hover,
+button.college-card:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.college-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.college-card-head h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.college-card-head span {
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.college-card-context {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.college-card > p:not(.college-card-context) {
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Now view intro line */
+.now-intro {
+  margin-top: 20px;
+  max-width: 640px;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.now-intro a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Key-courses tab */
+.courses-intro {
+  margin-top: 16px;
+  max-width: 640px;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.tags-large span {
+  font-size: 10px;
+  padding: 6px 10px;
+}
+
+/* Pre-college pursuits card */
+.rank-card {
+  margin-top: 48px;
+  padding: 22px;
+  border: 1px solid var(--ink);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 5px 5px 0 var(--accent-soft);
+}
+
+.rank-card .profile-title {
+  margin-top: 0;
+}
+
+.rank-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.rank-value {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.rank-exam {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rank-detail {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* Contact section spacing */
+.notes-section {
+  margin-top: 40px;
+}
+
+/* Contact rows: logo, label, value, arrow */
+.contact-list a {
+  min-height: 60px;
+  display: grid;
+  grid-template-columns: 24px 88px minmax(0, 1fr) 18px;
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+}
+
+.contact-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Brand marks use filled paths, unlike the stroke icons above. */
+.contact-icon-brand svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.contact-label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.contact-value {
+  font-family: var(--serif);
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.contact-list a:hover {
+  color: var(--accent);
+}
+
+/* Footer */
+footer {
+  margin-top: 100px;
+  min-height: 104px;
+  border-top: 1px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+footer div {
+  display: flex;
+  gap: 40px;
+}
+
+footer a {
+  color: var(--ink);
+}
+
+/* Responsive: stack columns, then compact single-column layout */
+@media (max-width: 960px) {
+  .hero-main {
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 28px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .profile {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    column-gap: 28px;
+    margin-top: 72px;
+  }
+
+  .portrait {
+    grid-row: 1 / span 7;
+    height: 100%;
+    min-height: 310px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-shell {
+    width: min(100% - 28px, 1440px);
+  }
+
+  .topbar {
+    min-height: 64px;
+    position: relative;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    z-index: 10;
+    top: 63px;
+    left: -14px;
+    right: -14px;
+    padding: 20px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    border-bottom: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .nav-open {
+    display: flex;
+  }
+
+  .hero {
+    padding: 20px 0 48px;
+  }
+
+  .hero-kicker span:last-child {
+    display: none;
+  }
+
+  .hero h1 {
+    margin: 54px 0 36px;
+    font-size: clamp(54px, 17vw, 82px);
+    line-height: 0.92;
+  }
+
+  /* Photo drops below the headline on phones */
+  .hero-main {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hero-photo {
+    margin-top: 0;
+    max-width: 220px;
+  }
+
+  .hero-links {
+    justify-self: start;
+    justify-items: start;
+  }
+
+  .college-grid,
+  .rank-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Hide text labels on phones; logos carry the meaning */
+  .contact-list a {
+    grid-template-columns: 24px minmax(0, 1fr) 18px;
+    gap: 10px;
+  }
+
+  .contact-label {
+    display: none;
+  }
+
+  .hero-bottom {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-bottom p {
+    font-size: 18px;
+  }
+
+  .text-link {
+    justify-self: start;
+  }
+
+  .section-heading {
+    min-height: 78px;
+  }
+
+  .project-row {
+    grid-template-columns: 30px 1fr;
+    gap: 12px;
+    padding: 24px 0;
+  }
+
+  .project-year {
+    display: none;
+  }
+
+  .project-heading {
+    display: block;
+  }
+
+  .project-heading h3 {
+    font-size: 31px;
+  }
+
+  .project-heading span {
+    display: block;
+    margin-top: 7px;
+  }
+
+  .profile {
+    display: block;
+    margin-top: 54px;
+    padding: 16px;
+  }
+
+  .portrait {
+    height: 210px;
+    min-height: 0;
+  }
+
+  footer {
+    margin-top: 72px;
+    padding: 28px 0;
+    display: block;
+  }
+
+  footer div {
+    margin-top: 20px;
+    justify-content: space-between;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

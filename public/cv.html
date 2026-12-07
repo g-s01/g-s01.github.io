@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Standalone CV viewer: embeds the PDF for reading in-browser, no download prompt. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CV of Gautam Sharma — Software Engineer (Applied AI) at Meta, London." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Gautam Sharma — CV</title>
+    <!-- Page-local styles so this file hosts standalone, without the React bundle. -->
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f4f1e9; color: #1b1b19; font-family: Arial, sans-serif; }
+      header {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 16px 20px; border-bottom: 1px solid #1b1b19;
+      }
+      header a { color: inherit; font-size: 13px; }
+      h1 { margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: 22px; }
+      main { height: calc(100dvh - 61px); }
+      iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+      .fallback { padding: 20px; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/">← Gautam Sharma</a>
+      <h1>Curriculum Vitae</h1>
+      <!-- Direct PDF open (browser viewer), not a forced download. -->
+      <a href="/gautam-sharma-cv.pdf">Open PDF</a>
+    </header>
+    <main>
+      <iframe src="/gautam-sharma-cv.pdf" title="CV of Gautam Sharma (PDF)">
+        <p class="fallback">
+          Your browser cannot display PDFs inline.
+          <a href="/gautam-sharma-cv.pdf">Open the CV PDF</a>.
+        </p>
+      </iframe>
+    </main>
+  </body>
+</html>

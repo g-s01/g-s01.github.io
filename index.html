@@ -9,6 +9,15 @@
       content="Gautam Sharma — Software Engineer (Applied AI) at Meta, London. IIT Guwahati CSE. Post-training, login security, and research in NLP and hardware verification."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Set the saved/system theme before first paint to avoid a flash. -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme')
+        if (t !== 'light' && t !== 'dark')
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
     <title>Gautam Sharma — Software Engineer, Applied AI at Meta</title>
   </head>
   <body>

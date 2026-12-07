@@ -5,12 +5,30 @@
 :root {
   --paper: #f4f1e9;
   --ink: #1b1b19;
-  --muted: #74736d;
+  --muted: #6a695f;
   --line: #c9c5bb;
   --accent: #1846a3;
   --accent-soft: #e4e8ef;
   --serif: 'Instrument Serif', Georgia, serif;
   --sans: 'Inter', Arial, sans-serif;
+  color-scheme: light;
+}
+
+/* Dark theme: same tokens, flipped values (toggled via <html data-theme>) */
+[data-theme='dark'] {
+  --paper: #161613;
+  --ink: #ece8dd;
+  --muted: #aea9a0;
+  --line: #3d3c37;
+  --accent: #7aa2f0;
+  --accent-soft: #232c42;
+  color-scheme: dark;
+}
+
+[data-theme='dark'] .profile,
+[data-theme='dark'] .college-card,
+[data-theme='dark'] .rank-card {
+  background: rgba(255, 255, 255, 0.04);
 }
 
 html {
@@ -22,6 +40,9 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 button,
@@ -146,6 +167,24 @@ button.text-link {
   background: transparent;
   border: 0;
   font-size: 13px;
+}
+
+/* Light/dark toggle in the topbar */
+.theme-toggle {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 /* Hero */
@@ -317,7 +356,7 @@ a.project-row-link:hover h3 {
 
 .project-heading span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.07em;
 }
@@ -343,7 +382,7 @@ a.project-row-link:hover h3 {
   border-radius: 99px;
   padding: 4px 8px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10.5px;
   letter-spacing: 0.03em;
 }
 
@@ -400,7 +439,7 @@ a.project-row-link:hover h3 {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -446,7 +485,7 @@ a.project-row-link:hover h3 {
   gap: 10px;
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.4;
 }
 
@@ -469,7 +508,7 @@ a.project-row-link:hover h3 {
   align-items: center;
   gap: 9px;
   margin-top: 20px;
-  font-size: 10px;
+  font-size: 11px;
   text-decoration: none !important;
 }
 
@@ -555,7 +594,7 @@ button.college-card:focus-visible {
 .college-card-context {
   margin-top: 8px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -592,7 +631,7 @@ button.college-card:focus-visible {
 }
 
 .tags-large span {
-  font-size: 10px;
+  font-size: 11px;
   padding: 6px 10px;
 }
 
@@ -671,7 +710,7 @@ button.college-card:focus-visible {
 
 .contact-label {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -695,7 +734,7 @@ footer {
   align-items: center;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 footer div {

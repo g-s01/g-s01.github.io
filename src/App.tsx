@@ -1,5 +1,5 @@
 // Single-page portfolio: all content is data-driven from the arrays below (sourced from gs-cv.pdf).
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 type Role = {
   year: string
@@ -284,6 +284,23 @@ function PhoneIcon() {
   )
 }
 
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg>
+  )
+}
+
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+    </svg>
+  )
+}
+
 function CvIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -370,6 +387,15 @@ const pageFromHash = (): PageTab => {
 const hashForPage = (page: PageTab): string =>
   page === 'home' ? '#about' : `#${page}`
 
+type Theme = 'light' | 'dark'
+
+// Saved choice wins; otherwise follow the OS preference.
+const initialTheme = (): Theme => {
+  const saved = window.localStorage.getItem('theme')
+  if (saved === 'light' || saved === 'dark') return saved
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 export default function App() {
   // Mobile nav toggle; desktop nav is always visible via CSS.
   const [menuOpen, setMenuOpen] = useState(false)
@@ -377,6 +403,13 @@ export default function App() {
   const [activePage, setActivePage] = useState<PageTab>(pageFromHash)
   // Active sub-tab inside the College tab.
   const [collegeTab, setCollegeTab] = useState<CollegeTab>('projects')
+  // Light/dark theme; applied to <html data-theme> and remembered across visits.
+  const [theme, setTheme] = useState<Theme>(initialTheme)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    window.localStorage.setItem('theme', theme)
+  }, [theme])
 
   const goToPage = (page: PageTab) => {
     setActivePage(page)
@@ -460,6 +493,17 @@ export default function App() {
             Contact
           </button>
         </nav>
+
+        <button
+          type="button"
+          className="theme-toggle"
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-pressed={theme === 'dark'}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          onClick={() => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))}
+        >
+          {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+        </button>
       </header>
 
       <main id="top">
